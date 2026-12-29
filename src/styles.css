@@ -34,49 +34,80 @@
     format("woff2");
 }
 
-/* Petrol-tank teal for the instrument panel, fuel-lamp amber for the one action that matters. */
+/* ARCHER — Midnight Titanium
+   Precision. Innovation. Excellence.
+*/
+
+/* ARCHER — APEX VOLTAGE
+   Built to Ride. Just Performance.
+*/
+
 :root {
-  --bg: #f2f5f4;
-  --panel: #fff;
-  --line: #d4dedc;
-  --text: #12201f;
-  --muted: #536361;
-  --tank: #0e3f40;
-  --tank-2: #175253;
-  --on-tank: #eef7f5;
-  --on-tank-2: #a5c6c2;
-  --accent: #f4b41a;
-  --on-accent: #1e1700;
-  --link: #0d6361;
-  --good: #1c7548;
-  --warn: #855900;
-  --bad: #b0342a;
-  --c-fuel: #17776f;
-  --c-maintenance: #d69200;
-  --c-repairs: #b3473a;
-  --c-expenses: #8593a3;
+  /* Light interface */
+  --bg: #f2f2ec;
+  --panel: #ffffff;
+  --line: #deded4;
+  --text: #191a15;
+  --muted: #77796d;
+
+  /* Signature surfaces */
+  --tank: #11120f;
+  --tank-2: #22231f;
+  --on-tank: #f5f4eb;
+  --on-tank-2: #a6a69b;
+
+  /* Apex Voltage accent */
+  --accent: #b9d900;
+  --on-accent: #11120f;
+  --link: #718a00;
+
+  /* Status colors */
+  --good: #398b45;
+  --warn: #d69a32;
+  --bad: #d9432e;
+
+  /* Data visualization */
+  --c-fuel: #b9d900;
+  --c-maintenance: #ff542e;
+  --c-repairs: #a9a99b;
+  --c-expenses: #d69a32;
+
   color-scheme: light;
 }
+
 :root[data-theme="dark"] {
-  --bg: #0d1718;
-  --panel: #132223;
-  --line: #263a3b;
-  --text: #e7f0ee;
-  --muted: #94aaa7;
-  --tank: #143a3b;
-  --tank-2: #1e4c4d;
-  --on-tank: #eef7f5;
-  --on-tank-2: #a5c6c2;
-  --link: #79cdc3;
-  --good: #69cb92;
-  --warn: #eeb93c;
-  --bad: #f07e72;
-  --c-fuel: #47b7ac;
-  --c-maintenance: #f4b41a;
-  --c-repairs: #e8786a;
-  --c-expenses: #8fa3b5;
+  /* Dark interface */
+  --bg: #11120f;
+  --panel: #1a1b17;
+  --line: #35362e;
+  --text: #f5f4eb;
+  --muted: #a6a69b;
+
+  /* Signature surfaces */
+  --tank: #090a08;
+  --tank-2: #22231f;
+  --on-tank: #f5f4eb;
+  --on-tank-2: #a6a69b;
+
+  /* Apex Voltage accent */
+  --accent: #d9ff00;
+  --on-accent: #11120f;
+  --link: #d9ff00;
+
+  /* Status colors */
+  --good: #9ad65b;
+  --warn: #ffc247;
+  --bad: #ff6247;
+
+  /* Data visualization */
+  --c-fuel: #d9ff00;
+  --c-maintenance: #ff542e;
+  --c-repairs: #b9b8a8;
+  --c-expenses: #e0a33a;
+
   color-scheme: dark;
 }
+
 * {
   box-sizing: border-box;
 }
