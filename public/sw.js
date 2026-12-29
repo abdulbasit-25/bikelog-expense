@@ -1,5 +1,5 @@
 // Caches the app shell so it opens without internet. Sync requests are never cached.
-const CACHE = "bikelog-shell-v3";
+const CACHE = "bikelog-shell-v4";
 self.addEventListener("install", (e) =>
   e.waitUntil(
     (async () => {
@@ -11,14 +11,31 @@ self.addEventListener("install", (e) =>
       await c.addAll([
         "/",
         "/manifest.webmanifest",
-        "/icon-192.png",
+        "/favicon.ico",
+        "/favicon-16x16.png",
+        "/favicon-32x32.png",
+        "/apple-touch-icon.png",
+        "/android-chrome-192x192.png",
+        "/android-chrome-512x512.png",
         ...assets,
       ]);
       self.skipWaiting();
     })(),
   ),
 );
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("activate", (e) =>
+  e.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+      await Promise.all(
+        keys
+          .filter((key) => key.startsWith("bikelog-shell-") && key !== CACHE)
+          .map((key) => caches.delete(key)),
+      );
+      await self.clients.claim();
+    })(),
+  ),
+);
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
