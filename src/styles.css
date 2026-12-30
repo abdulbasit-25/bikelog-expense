@@ -1220,68 +1220,71 @@ details summary {
     break-inside: avoid;
   }
 }
-/* ARCHER - Desert Ember
+/* ARCHER - Open Road (60-30-10)
    Theme layer: overrides the colors and styling above.
+   60% parchment / asphalt   : page, panels
+   30% gunmetal and leather  : sidebar, instrument panel, pump, bottom bar
+   10% hazard orange         : main actions, active item, highlights
    Screen only, so your print styles stay as they are.
 */
 
 @media screen {
   :root {
-    --bg: #faf4ec;
-    --panel: #fffdf9;
-    --line: #ecdfcf;
-    --text: #2d211b;
-    --muted: #76645a;
+    --bg: #efeae0;
+    --panel: #faf7f0;
+    --line: #d8d0c0;
+    --text: #1c1b19;
+    --muted: #635e54;
 
-    --tank: #3a241c;
-    --tank-2: #533529;
-    --on-tank: #fff6ec;
-    --on-tank-2: #d9c0ae;
+    --tank: #232220;
+    --tank-2: #3a332c;
+    --on-tank: #f7f2e8;
+    --on-tank-2: #bdb4a4;
 
-    --accent: #ff9a52;
-    --on-accent: #2d1508;
-    --link: #a8461a;
+    --accent: #ff6a13;
+    --on-accent: #17100a;
+    --link: #9c3f06;
 
-    --good: #3f7441;
-    --warn: #8a5a0c;
-    --bad: #b3342b;
+    --good: #356b39;
+    --warn: #805400;
+    --bad: #b02a20;
 
-    --c-fuel: #c4591f;
-    --c-maintenance: #b8364f;
-    --c-repairs: #a8968a;
-    --c-expenses: #5e7d55;
+    --c-fuel: #c4520a;
+    --c-maintenance: #8c2f24;
+    --c-repairs: #8d887d;
+    --c-expenses: #8a6a3f;
 
-    --well: #24140f;
-    --shadow: 0 2px 4px #5a32140a, 0 12px 28px #5a321414;
+    --well: #11100f;
+    --shadow: 0 1px 2px #2b22140f, 0 6px 16px #2b221412;
   }
 
   :root[data-theme="dark"] {
-    --bg: #1b1310;
-    --panel: #271c17;
-    --line: #433029;
-    --text: #f8ede2;
-    --muted: #bfa899;
+    --bg: #141413;
+    --panel: #1d1d1b;
+    --line: #35332e;
+    --text: #f3eee4;
+    --muted: #a9a295;
 
-    --tank: #33221b;
-    --tank-2: #4a3127;
-    --on-tank: #fff6ec;
-    --on-tank-2: #d3b9a6;
+    --tank: #2a2521;
+    --tank-2: #3d342c;
+    --on-tank: #f7f2e8;
+    --on-tank-2: #bdb4a4;
 
-    --accent: #ffab6b;
-    --on-accent: #2d1508;
-    --link: #ffb581;
+    --accent: #ff7a26;
+    --on-accent: #17100a;
+    --link: #ff9a57;
 
-    --good: #93cf8a;
-    --warn: #f5c05a;
-    --bad: #ff8577;
+    --good: #8fcb83;
+    --warn: #f2bc4b;
+    --bad: #ff7565;
 
-    --c-fuel: #ffab6b;
-    --c-maintenance: #f0708a;
-    --c-repairs: #bfae9f;
-    --c-expenses: #9dbd8c;
+    --c-fuel: #ff7a26;
+    --c-maintenance: #d9574a;
+    --c-repairs: #b3ac9e;
+    --c-expenses: #c9a06a;
 
-    --well: #1a0f0b;
-    --shadow: 0 2px 4px #0005, 0 12px 28px #0004;
+    --well: #0b0a09;
+    --shadow: 0 1px 2px #0007, 0 6px 16px #0004;
   }
 
   :focus-visible {
@@ -1302,43 +1305,43 @@ details summary {
   }
   .odo {
     background: var(--well);
-    border-color: #6a4638;
+    border-color: #55493d;
   }
   .odo i {
-    background: #4a3127;
+    background: #2f2a25;
     color: var(--on-tank);
   }
   .odo i.lead {
-    color: #8d6f60;
+    color: #776d60;
   }
   .gauge i {
     background: var(--well);
     border-radius: 99px;
   }
   .gauge em {
-    background: #a8cf8e;
+    background: #9dc77a;
     border-radius: 99px;
   }
   .gauge.due em {
-    background: #ffc861;
+    background: #f2bc4b;
   }
   .gauge.due b {
-    color: #ffd68a;
+    color: #ffd07a;
   }
   .gauge.overdue em {
-    background: #ff7d6e;
+    background: #ff6a55;
   }
   .gauge.overdue b {
-    color: #ffab9f;
+    color: #ff9e8f;
   }
   .pump input {
     background: var(--well);
   }
   .pump input::placeholder {
-    color: #8d6f60;
+    color: #776d60;
   }
   .modal {
-    background: #24140fb3;
+    background: #0b0a09b3;
     backdrop-filter: blur(4px);
   }
 
@@ -1347,7 +1350,7 @@ details summary {
   .stat {
     background: var(--panel);
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 8px;
     box-shadow: var(--shadow);
   }
   .card {
@@ -1368,7 +1371,7 @@ details summary {
   input,
   select,
   textarea {
-    border-radius: 14px;
+    border-radius: 10px;
   }
   .primary,
   .tile,
@@ -1391,55 +1394,60 @@ details summary {
     border-color: var(--accent);
   }
 
-  /* Softer, friendlier shapes and type */
+  /* Road details */
   h1,
   .top h2,
   .section h2,
-  .sheet h2,
   .card h3,
-  .card > p.total,
-  .stat strong,
-  .readouts dd,
-  .amt,
-  .when b {
-    font-family: "Barlow", system-ui, sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
+  .sheet h2 {
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
-  .primary,
-  .tile,
-  .danger,
-  .chip {
-    border-radius: 999px;
+  /* lane marking under the instrument panel and sidebar title */
+  .cluster {
+    position: relative;
+    padding-bottom: 6px;
   }
-  .cluster,
-  .sheet {
-    border-radius: 26px;
+  .cluster::after,
+  h1::after {
+    content: "";
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--accent) 0 22px,
+      transparent 22px 36px
+    );
+  }
+  .cluster::after {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+  }
+  h1::after {
+    display: block;
+    margin-top: 10px;
   }
   .stat {
     border-top-width: 1px;
     border-top-color: var(--line);
-  }
-  aside nav button {
-    width: calc(100% - 20px);
-    margin: 2px 10px;
-    padding: 0 12px;
-    border-left: 0;
-    border-radius: 999px;
+    border-left: 4px solid var(--tank-2);
   }
 
   @media (max-width: 860px) {
-    .cluster {
-      border-radius: 0 0 26px 26px;
+    .bottom {
+      background: var(--tank);
+      border-top-color: var(--tank-2);
     }
-    .quick .tile {
-      border-radius: 18px;
+    .bottom button {
+      color: var(--on-tank-2);
     }
-    .sheet {
-      border-radius: 26px 26px 0 0;
+    .bottom button.on {
+      color: var(--accent);
     }
-    .bottom .fab {
-      border-radius: 999px;
+    .bottom .fab,
+    .bottom .fab.on {
+      color: var(--on-accent);
     }
   }
 }
