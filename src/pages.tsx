@@ -1,4 +1,4 @@
-import { useState, ReactNode } from "react";
+import { useEffect, useState, CSSProperties, ReactNode } from "react";
 import {
   Bar,
   BarChart,
@@ -321,7 +321,15 @@ const monthly = (
     .filter((k) => (!f || k >= f.slice(0, 7)) && (!t || k <= t.slice(0, 7)))
     .map((k) => ({ name: short(k), [key]: +m[k].toFixed(1) }));
 
+/** Mechanical odometer: each digit is a drum that rolls to its value. */
 export function Odometer({ value }: { value: number | null }) {
+  const [rolled, setRolled] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setRolled(true), 60);
+    return () => clearTimeout(t);
+  }, []);
+  const digits = String(Math.round(value ?? 0)).padStart(6, "0");
+  const first = digits.search(/[1-9]/);
   return (
     <span
       className={"odo" + (value === null ? " unset" : "")}
@@ -332,14 +340,29 @@ export function Odometer({ value }: { value: number | null }) {
           : `Odometer ${Math.round(value)} kilometres`
       }
     >
-      {String(Math.round(value ?? 0))
-        .padStart(6, "0")
-        .split("")
-        .map((c, i) => (
-          <i key={i} aria-hidden="true">
-            {c}
+      {[...digits].map((c, i) => {
+        const place = digits.length - 1 - i; // 0 is the right-hand drum
+        return (
+          <i
+            key={place}
+            className={first === -1 || i < first ? "lead" : ""}
+            aria-hidden="true"
+          >
+            <span
+              style={
+                {
+                  "--n": rolled ? Number(c) : 0,
+                  "--delay": `${place * 70}ms`,
+                } as CSSProperties
+              }
+            >
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+                <b key={n}>{n}</b>
+              ))}
+            </span>
           </i>
-        ))}
+        );
+      })}
     </span>
   );
 }
@@ -393,6 +416,8 @@ export function Dashboard({ d, edit, go }: P) {
     (e) => e.table === "maintenance" && /engine oil/i.test(e.category),
   );
   const current = odometer(d);
+  const readOn = all.find((e) => e.odometer === current)?.date;
+  const thisMonth = monthlyDistance(d)[today().slice(0, 7)];
   const due = reminders(d)
     .filter((x) => x.state !== "unknown")
     .slice(0, 3);
@@ -443,11 +468,17 @@ export function Dashboard({ d, edit, go }: P) {
         <div className="reading">
           {bike?.Photo && <img src={bike.Photo} alt="" />}
           <Odometer value={current} />
-          <span>
-            {current === null
-              ? "Add a fill with your odometer reading to start."
-              : "kilometres on the clock"}
-          </span>
+          {current === null ? (
+            <span>Add a fill with your odometer reading to start.</span>
+          ) : (
+            <p className="odo-facts">
+              <b>km</b>
+              {thisMonth > 0 && (
+                <span>{km(Math.round(thisMonth))} this month</span>
+              )}
+              {readOn && <span>Read {day(readOn)}</span>}
+            </p>
+          )}
         </div>
         <div className="service">
           <header>
@@ -497,7 +528,7 @@ export function Dashboard({ d, edit, go }: P) {
       </section>
 
       <div className="quick">
-        <button className="primary" onClick={() => edit({ table: "fuel" })}>
+        <button className="primary dup" onClick={() => edit({ table: "fuel" })}>
           <Fuel size={20} /> Add fuel
         </button>
         {(
@@ -674,7 +705,10 @@ export function FuelPage({ d, edit }: P) {
     n === undefined || !isFinite(n) ? "—" : "Rs. " + n.toFixed(2);
   return (
     <>
-      <button className="primary add" onClick={() => edit({ table: "fuel" })}>
+      <button
+        className="primary add dup"
+        onClick={() => edit({ table: "fuel" })}
+      >
         <Plus size={18} /> Add fuel
       </button>
       <div className="stats">
