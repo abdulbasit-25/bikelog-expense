@@ -1,5 +1,5 @@
 // Caches the app shell so it opens without internet. Sync requests are never cached.
-const CACHE = "bikelog-shell-v6";
+const CACHE = "bikelog-shell-v7";
 self.addEventListener("install", (e) =>
   e.waitUntil(
     (async () => {
@@ -11,8 +11,9 @@ self.addEventListener("install", (e) =>
       await c.addAll([
         "/",
         "/manifest.webmanifest",
-        "/loader.css",
-        "/loader.js",
+        "/loader/loader.css",
+        "/loader/designs.js",
+        "/loader/loader.js",
         "/favicon.ico",
         "/favicon-16x16.png",
         "/favicon-32x32.png",

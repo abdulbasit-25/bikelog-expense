@@ -1,4 +1,4 @@
-/* Opening screens. One is picked at random by loader.js. */
+/* Shared loader shell and safety net. */
 #loader {
   position: fixed;
   inset: 0;
@@ -11,10 +11,9 @@
   overflow: hidden;
   background: #11120f;
   color: #f5f4eb;
-  /* safety net: never trap the rider behind the loader */
   animation: ld-gone 0s 8s forwards;
 }
-#loader.done {
+#loader.ld-done {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease-out;
@@ -23,27 +22,6 @@
   to {
     visibility: hidden;
   }
-}
-/* resting positions, used when motion is reduced */
-.ld-needle {
-  transform: rotate(135deg);
-}
-.ld-gear b:first-child {
-  opacity: 1;
-}
-.ld-n {
-  fill: #a6a69b;
-  font:
-    700 14px "Arial Narrow",
-    sans-serif;
-  text-anchor: middle;
-}
-.ld-logo {
-  fill: #f5f4eb;
-  font:
-    700 24px "Arial Narrow",
-    sans-serif;
-  text-anchor: middle;
 }
 .ld-logo2 {
   font:
@@ -54,7 +32,15 @@
   font-style: normal;
   color: #d9ff00;
 }
+@media (prefers-reduced-motion: reduce) {
+  #loader * {
+    animation: none !important;
+  }
+}
+
+/* redline design */
 .ld-needle {
+  transform: rotate(135deg);
   transform-origin: 120px 120px;
   animation: ld-rev 2.4s infinite;
 }
@@ -106,6 +92,22 @@
     opacity: 0.12;
   }
 }
+.ld-n {
+  fill: #a6a69b;
+  font:
+    700 14px "Arial Narrow",
+    sans-serif;
+  text-anchor: middle;
+}
+.ld-logo {
+  fill: #f5f4eb;
+  font:
+    700 24px "Arial Narrow",
+    sans-serif;
+  text-anchor: middle;
+}
+
+/* motorcycle design */
 .ld-tyre {
   fill: none;
   stroke: #f5f4eb;
@@ -169,6 +171,8 @@
     opacity: 0;
   }
 }
+
+/* gearShift design */
 .ld-gear {
   position: relative;
   width: 140px;
@@ -186,6 +190,7 @@
 }
 .ld-gear b:first-child {
   color: #9ad65b;
+  opacity: 1;
 }
 @keyframes ld-gear {
   0% {
@@ -230,6 +235,8 @@
     opacity: 0.12;
   }
 }
+
+/* corner design */
 .ld-asphalt {
   fill: none;
   stroke: #2c2d27;
@@ -254,10 +261,5 @@
 @keyframes ld-trail {
   to {
     stroke-dashoffset: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #loader * {
-    animation: none !important;
   }
 }

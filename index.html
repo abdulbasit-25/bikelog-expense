@@ -58,54 +58,19 @@
     />
     <meta name="twitter:image" content="/og-image.jpg" />
 
-    <!-- Loading Screen Styles -->
-    <link rel="stylesheet" href="/loader.css" />
+    <link rel="stylesheet" href="/loader/loader.css" />
 
     <title>BikeLog — Motorcycle Expense &amp; Maintenance Logbook</title>
   </head>
 
   <body>
-    <!-- BikeLog Animated Loading Screen -->
     <div id="loader" role="status" aria-label="Opening BikeLog">
-      <div class="loader-name">BIKE<em>LOG</em></div>
-
-      <div class="loader-odo" aria-hidden="true">
-        <i
-          ><b
-            >0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0</b
-          ></i
-        >
-        <i
-          ><b
-            >0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0</b
-          ></i
-        >
-        <i
-          ><b
-            >0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0</b
-          ></i
-        >
-        <i
-          ><b
-            >0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0</b
-          ></i
-        >
-        <i
-          ><b
-            >0&#10;1&#10;2&#10;3&#10;4&#10;5&#10;6&#10;7&#10;8&#10;9&#10;0</b
-          ></i
-        >
-      </div>
-
-      <div class="loader-road" aria-hidden="true"></div>
     </div>
 
-    <!-- External Loading Script -->
-    <script src="/loader.js" vite-ignore></script>
-
-    <!-- React Application -->
     <div id="root"></div>
 
+    <script src="/loader/designs.js" vite-ignore></script>
+    <script src="/loader/loader.js" vite-ignore></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
