@@ -482,7 +482,7 @@ export function Dashboard({ d, edit, go }: P) {
           <div>
             <dt>Fuel cost</dt>
             <dd>
-              {m.costPerKm === null ? "—" : m.costPerKm.toFixed(1)}
+              {m.costPerKm === null ? "—" : m.costPerKm.toFixed(2)}
               <small>rupees per km</small>
             </dd>
           </div>

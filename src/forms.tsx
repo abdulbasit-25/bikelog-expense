@@ -12,6 +12,7 @@ import {
   total,
 } from "./calc";
 import { load, newId, overlay, remove, save } from "./store";
+import { useDialog } from "./dialog";
 
 type F = {
   k: string;
@@ -298,6 +299,7 @@ export function RecordForm({
   close: () => void;
   done: (msg: string) => void;
 }) {
+  const dialogRef = useDialog<HTMLFormElement>(true, close);
   const { table, rec } = edit;
   const def = FORMS[table];
   const isNew = !rec?._rev && !rec?._pending;
@@ -586,12 +588,17 @@ export function RecordForm({
     <div className="modal" onClick={close}>
       <form
         className="sheet"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="form-title"
+        tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         onSubmit={submit}
         noValidate
       >
         <header>
-          <h2>
+          <h2 id="form-title">
             {isNew ? "Add" : "Edit"} {def.title}
           </h2>
           <button

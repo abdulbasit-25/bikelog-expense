@@ -17,6 +17,7 @@ import {
   BookOpen,
 } from "lucide-react";
 import { useStore, sync } from "./store";
+import { useDialog } from "./dialog";
 import { forBike, odometer } from "./calc";
 import { Editing, RecordForm } from "./forms";
 import {
@@ -57,6 +58,7 @@ export default function App() {
   );
   const [menu, setMenu] = useState<"" | "add" | "nav">("");
   const [toast, setToast] = useState("");
+  const menuRef = useDialog<HTMLDivElement>(!!menu, () => setMenu(""));
 
   useEffect(() => {
     const onHash = () => {
@@ -191,9 +193,19 @@ export default function App() {
       </nav>
       {menu && (
         <div className="modal" onClick={() => setMenu("")}>
-          <div className="sheet" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="sheet"
+            ref={menuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="menu-title"
+            tabIndex={-1}
+            onClick={(e) => e.stopPropagation()}
+          >
             <header>
-              <h2>{menu === "add" ? "Add an entry" : "Menu"}</h2>
+              <h2 id="menu-title">
+                {menu === "add" ? "Add an entry" : "Menu"}
+              </h2>
               <button
                 className="icon"
                 onClick={() => setMenu("")}

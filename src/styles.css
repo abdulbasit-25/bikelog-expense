@@ -48,7 +48,7 @@
   --panel: #ffffff;
   --line: #deded4;
   --text: #191a15;
-  --muted: #77796d;
+  --muted: #5f6156;
 
   /* Signature surfaces */
   --tank: #11120f;
@@ -59,18 +59,18 @@
   /* Apex Voltage accent */
   --accent: #b9d900;
   --on-accent: #11120f;
-  --link: #718a00;
+  --link: #556b00;
 
   /* Status colors */
-  --good: #398b45;
-  --warn: #d69a32;
-  --bad: #d9432e;
+  --good: #2c7338;
+  --warn: #865800;
+  --bad: #bd3421;
 
   /* Data visualization */
-  --c-fuel: #b9d900;
+  --c-fuel: #6c8500;
   --c-maintenance: #ff542e;
   --c-repairs: #a9a99b;
-  --c-expenses: #d69a32;
+  --c-expenses: #a86f10;
 
   color-scheme: light;
 }
@@ -231,7 +231,7 @@ main {
   font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
-  min-height: 40px;
+  min-height: 44px;
 }
 .status span {
   width: 9px;
@@ -320,7 +320,7 @@ main {
   font-size: 14px;
   text-decoration: underline;
   text-underline-offset: 3px;
-  min-height: 32px;
+  min-height: 44px;
 }
 .service p {
   color: var(--on-tank-2);
@@ -491,7 +491,7 @@ main {
   margin-bottom: 6px;
 }
 .card > header button {
-  min-height: 36px;
+  min-height: 44px;
 }
 .card h3 {
   font:
@@ -561,7 +561,7 @@ i.k-expenses {
 }
 .legend button {
   width: 100%;
-  min-height: 36px;
+  min-height: 44px;
   gap: 10px;
 }
 .legend button:hover span {
@@ -931,7 +931,7 @@ input[type="file"] {
   padding: 0 12px;
   font-size: 14px;
   font-weight: 500;
-  min-height: 38px;
+  min-height: 44px;
 }
 .chip[aria-pressed="true"] {
   background: var(--tank);
