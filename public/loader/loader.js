@@ -1,10 +1,71 @@
 // Loader configuration.
-var MINIMUM_SCREEN_TIME_MS = 1800;
+var MINIMUM_SCREEN_TIME_MS = 2000;
 var ENABLED_DESIGNS = ["redline", "motorcycle", "gearShift", "corner"];
+var SOUND_ENABLED = true;
+var SOUND_VOLUME = 0.35;
 
 (function () {
   var box = document.getElementById("loader");
   if (!box) return;
+
+  var sound = null;
+  var soundStarted = false;
+  var soundFading = false;
+
+  function fadeSound() {
+    if (!sound || soundFading) return;
+    soundFading = true;
+    if (!soundStarted) {
+      sound.pause();
+      return;
+    }
+
+    var initialVolume = sound.volume;
+    var fadeStartedAt = performance.now();
+    var fadeTimer = setInterval(function () {
+      var progress = Math.min(1, (performance.now() - fadeStartedAt) / 350);
+      sound.volume = Math.max(0, initialVolume * (1 - progress));
+      if (progress === 1) {
+        clearInterval(fadeTimer);
+        sound.pause();
+        sound.currentTime = 0;
+      }
+    }, 25);
+  }
+
+  function startSound() {
+    if (!SOUND_ENABLED) return;
+    try {
+      sound = new Audio("/loader/loader.mp3");
+      sound.preload = "auto";
+      sound.volume = Math.max(0, Math.min(1, SOUND_VOLUME));
+      var playback = sound.play();
+      if (playback && typeof playback.then === "function") {
+        playback.then(
+          function () {
+            if (soundFading) {
+              sound.pause();
+              sound.currentTime = 0;
+            } else {
+              soundStarted = true;
+            }
+          },
+          function () {
+            sound = null;
+          },
+        );
+      } else {
+        soundStarted = true;
+      }
+    } catch (e) {
+      sound = null;
+    }
+  }
+
+  box.addEventListener("animationend", function (event) {
+    if (event.animationName === "ld-gone") fadeSound();
+  });
+  startSound();
 
   var designs = window.BikeLogLoaderDesigns || {};
   var available = ENABLED_DESIGNS.filter(function (name) {
@@ -45,6 +106,7 @@ var ENABLED_DESIGNS = ["redline", "motorcycle", "gearShift", "corner"];
     if (finished || !appRendered || !minimumElapsed) return;
     finished = true;
     if (observer) observer.disconnect();
+    fadeSound();
     box.classList.add("ld-done");
     setTimeout(function () {
       box.remove();

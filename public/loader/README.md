@@ -33,5 +33,16 @@ inside `#root` and that minimum has elapsed. The CSS `ld-gone` animation hides a
 loader that has not been dismissed by JavaScript after 8 seconds; keep that
 safety net in `loader.css`.
 
+## Loader sound
+
+Replace `loader.mp3` with another MP3 at the same path to change the opening
+sound. Keep it short; playback starts once when the loader script runs and is
+never replayed if the app takes longer to load. Set `SOUND_ENABLED` near the top
+of `loader.js` to `false` to disable it, or adjust `SOUND_VOLUME` to a value
+from `0` to `1`. Browsers that block autoplay continue silently. Audio loading
+and playback never delay the app; the sound fades with the loader when possible.
+The service worker caches a full audio response opportunistically, so a missing
+or slow sound cannot prevent the app shell from being cached for offline use.
+
 The loader respects `prefers-reduced-motion`. Keep the reduced-motion rule and
 the reduced-motion handling for SVG `animateMotion` if you edit the scripts.

@@ -1,5 +1,5 @@
 // Caches the app shell so it opens without internet. Sync requests are never cached.
-const CACHE = "bikelog-shell-v7";
+const CACHE = "bikelog-shell-v8";
 self.addEventListener("install", (e) =>
   e.waitUntil(
     (async () => {
@@ -22,6 +22,13 @@ self.addEventListener("install", (e) =>
         "/android-chrome-512x512.png",
         ...assets,
       ]);
+      ["/loader/loader.mp3"].forEach((asset) => {
+        fetch(asset)
+          .then((response) =>
+            response.status === 200 ? c.put(asset, response) : undefined,
+          )
+          .catch(() => {});
+      });
       self.skipWaiting();
     })(),
   ),
@@ -45,7 +52,7 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     fetch(e.request)
       .then((r) => {
-        if (r.ok) {
+        if (r.status === 200) {
           const copy = r.clone();
           caches
             .open(CACHE)
