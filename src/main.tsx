@@ -12,7 +12,7 @@ if (loader)
       loader.classList.add("done");
       setTimeout(() => loader.remove(), 400);
     },
-    Math.max(0, 900 - performance.now()),
+    Math.max(0, 1800 - performance.now()),
   );
 if (
   "serviceWorker" in navigator &&

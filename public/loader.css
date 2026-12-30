@@ -1,4 +1,4 @@
-/* Opening screen. Plain CSS so it paints before the app's JavaScript arrives. */
+/* Opening screens. One is picked at random by loader.js. */
 #loader {
   position: fixed;
   inset: 0;
@@ -7,70 +7,257 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 22px;
+  gap: 16px;
+  overflow: hidden;
   background: #11120f;
   color: #f5f4eb;
-  font: 700 34px/1 "Barlow Narrow", "Arial Narrow", system-ui, sans-serif;
   /* safety net: never trap the rider behind the loader */
-  animation: loader-gone 0s 8s forwards;
+  animation: ld-gone 0s 8s forwards;
 }
 #loader.done {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.35s ease-out;
 }
-.loader-name em {
+@keyframes ld-gone {
+  to {
+    visibility: hidden;
+  }
+}
+/* resting positions, used when motion is reduced */
+.ld-needle {
+  transform: rotate(135deg);
+}
+.ld-gear b:first-child {
+  opacity: 1;
+}
+.ld-n {
+  fill: #a6a69b;
+  font:
+    700 14px "Arial Narrow",
+    sans-serif;
+  text-anchor: middle;
+}
+.ld-logo {
+  fill: #f5f4eb;
+  font:
+    700 24px "Arial Narrow",
+    sans-serif;
+  text-anchor: middle;
+}
+.ld-logo2 {
+  font:
+    700 32px "Arial Narrow",
+    sans-serif;
+}
+.ld-logo2 em {
+  font-style: normal;
   color: #d9ff00;
-  font-style: normal;
 }
-.loader-odo {
+.ld-needle {
+  transform-origin: 120px 120px;
+  animation: ld-rev 2.4s infinite;
+}
+@keyframes ld-rev {
+  0% {
+    transform: rotate(135deg);
+  }
+  30% {
+    transform: rotate(345deg);
+  }
+  38% {
+    transform: rotate(250deg);
+  }
+  68% {
+    transform: rotate(385deg);
+  }
+  74% {
+    transform: rotate(370deg);
+  }
+  80% {
+    transform: rotate(388deg);
+  }
+  100% {
+    transform: rotate(135deg);
+  }
+}
+.ld-lights {
   display: flex;
-  gap: 2px;
-  padding: 6px;
-  border: 1px solid #3a3b33;
-  border-radius: 10px;
-  background: #000;
-  font-size: 30px;
+  gap: 8px;
 }
-.loader-odo i {
-  width: 26px;
-  height: 40px;
-  overflow: hidden;
-  border-radius: 4px;
-  background: #1d1e19;
-  font-style: normal;
-  text-align: center;
-}
-.loader-odo i:last-child {
+.ld-lights i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
   background: #d9ff00;
-  color: #11120f;
+  opacity: 0.12;
+  animation: ld-lamp 2.4s calc(var(--d) * 0.08s + 0.9s) infinite;
 }
-.loader-odo b {
-  display: block;
-  white-space: pre-line;
-  line-height: 40px;
-  animation: loader-roll 1.2s steps(10) infinite;
+.ld-lights i.ld-r {
+  background: #ff542e;
 }
-.loader-odo i:nth-child(1) b { animation-duration: 3.2s; }
-.loader-odo i:nth-child(2) b { animation-duration: 2.6s; }
-.loader-odo i:nth-child(3) b { animation-duration: 2s; }
-.loader-odo i:nth-child(4) b { animation-duration: 1.5s; }
-.loader-road {
-  width: 188px;
-  height: 3px;
-  background: repeating-linear-gradient(90deg, #6d6e64 0 18px, #0000 18px 32px);
-  animation: loader-road 0.45s linear infinite;
+@keyframes ld-lamp {
+  0%,
+  25% {
+    opacity: 1;
+  }
+  26%,
+  100% {
+    opacity: 0.12;
+  }
 }
-@keyframes loader-roll {
-  to { transform: translateY(-400px); }
+.ld-tyre {
+  fill: none;
+  stroke: #f5f4eb;
+  stroke-width: 6;
 }
-@keyframes loader-road {
-  to { background-position-x: -32px; }
+.ld-spin {
+  stroke: #6d6e64;
+  stroke-width: 2.5;
+  animation: ld-turn 0.45s linear infinite;
 }
-@keyframes loader-gone {
-  to { visibility: hidden; }
+@keyframes ld-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ld-frame {
+  fill: none;
+  stroke: #a6a69b;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.ld-bob {
+  animation: ld-bob 0.35s ease-in-out infinite alternate;
+}
+@keyframes ld-bob {
+  to {
+    transform: translateY(-2px);
+  }
+}
+.ld-road {
+  stroke: #6d6e64;
+  stroke-width: 4;
+  stroke-dasharray: 26 18;
+  animation: ld-road 0.3s linear infinite;
+}
+@keyframes ld-road {
+  to {
+    stroke-dashoffset: 44;
+  }
+}
+.ld-wind path {
+  stroke: #d9ff00;
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: ld-wind 0.6s linear infinite;
+}
+.ld-wind path:nth-child(2) {
+  animation-delay: -0.2s;
+}
+.ld-wind path:nth-child(3) {
+  animation-delay: -0.4s;
+}
+@keyframes ld-wind {
+  from {
+    transform: translateX(30px);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-20px);
+    opacity: 0;
+  }
+}
+.ld-gear {
+  position: relative;
+  width: 140px;
+  height: 170px;
+}
+.ld-gear b {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  font:
+    700 180px/170px "Arial Narrow",
+    sans-serif;
+  opacity: 0;
+  animation: ld-gear 2.8s calc(var(--g) * 0.4s) infinite;
+}
+.ld-gear b:first-child {
+  color: #9ad65b;
+}
+@keyframes ld-gear {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  2%,
+  13% {
+    opacity: 1;
+    transform: none;
+  }
+  15%,
+  100% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+}
+.ld-rpm {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 44px;
+}
+.ld-rpm i {
+  width: 9px;
+  height: calc(14px + var(--s) * 2px);
+  background: #d9ff00;
+  animation: ld-rpm 0.4s calc(var(--s) * 0.018s) infinite;
+}
+.ld-rpm i:nth-child(n + 13) {
+  background: #ff542e;
+}
+@keyframes ld-rpm {
+  0% {
+    opacity: 0.12;
+  }
+  30%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.12;
+  }
+}
+.ld-asphalt {
+  fill: none;
+  stroke: #2c2d27;
+  stroke-width: 26;
+  stroke-linecap: round;
+}
+.ld-centre {
+  fill: none;
+  stroke: #6d6e64;
+  stroke-width: 2;
+  stroke-dasharray: 8 9;
+}
+.ld-trail {
+  fill: none;
+  stroke: #d9ff00;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ld-trail 2.2s linear infinite;
+}
+@keyframes ld-trail {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .loader-odo b,
-  .loader-road { animation: none; }
+  #loader * {
+    animation: none !important;
+  }
 }
