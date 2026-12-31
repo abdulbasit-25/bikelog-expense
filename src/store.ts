@@ -29,6 +29,15 @@ export function update(fn: (s: State) => void) {
   emit();
 }
 
+export function resetApp() {
+  clearTimeout(retry);
+  retry = undefined;
+  failures = 0;
+  syncing = false;
+  localStorage.removeItem(KEY);
+  emit();
+}
+
 export function useStore() {
   const [, set] = useState(0);
   useEffect(() => {

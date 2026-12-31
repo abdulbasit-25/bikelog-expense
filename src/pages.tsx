@@ -21,6 +21,7 @@ import {
   Check,
   Plus,
   Fuel,
+  RotateCcw,
 } from "lucide-react";
 import { Data, Rec, TABLES } from "./types";
 import {
@@ -37,7 +38,7 @@ import {
   today,
   total,
 } from "./calc";
-import { State, resolve, sync, update } from "./store";
+import { State, resolve, resetApp, sync, update } from "./store";
 import { Editing } from "./forms";
 
 export type P = {
@@ -998,6 +999,19 @@ export function ListPage({
           </select>
         </div>
         <Search q={q} setQ={setQ} sort={sort} setSort={setSort} />
+        {(f || t || q || filter !== "All" || sort !== "new") && (
+          <button
+            className="ghost"
+            onClick={() => {
+              setRange(["", ""]);
+              setQ("");
+              setSort("new");
+              setFilter("All");
+            }}
+          >
+            <RotateCcw size={16} /> Reset filters
+          </button>
+        )}
         <Rows
           rows={rows}
           edit={edit}
@@ -1552,6 +1566,7 @@ export function SyncPage({ s, all, syncing }: P) {
 }
 
 export function Settings({ s, all }: P) {
+  const [resetSure, setResetSure] = useState(false);
   return (
     <>
       <Card title="Appearance">
@@ -1600,6 +1615,24 @@ export function Settings({ s, all }: P) {
       </Card>
       <Card title="Defaults">
         <p>Currency: PKR. Time zone: Asia/Karachi.</p>
+      </Card>
+      <Card title="Reset">
+        <p className="muted">
+          Clears this device's settings, cached records, sync connection, and
+          unsent entries. Synced records remain in Google Sheets.
+        </p>
+        <button
+          className="danger"
+          onClick={() => {
+            if (!resetSure) return setResetSure(true);
+            resetApp();
+            location.hash = "dashboard";
+            location.reload();
+          }}
+        >
+          <RotateCcw size={16} />
+          {resetSure ? "Tap again to reset this device" : "Reset this device"}
+        </button>
       </Card>
     </>
   );
